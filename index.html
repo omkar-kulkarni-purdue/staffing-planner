@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Staffing Planner — Demand-driven workforce scheduling</title>
-  <meta name="description" content="A configurable planning engine that forecasts interval-level demand, converts it into staffing requirements using each site's own rules, and optimises paid shifts with integer programming. Built with Python, scikit-learn, SciPy and Streamlit; shipped as a macOS and Windows desktop app.">
+  <meta name="description" content="A configurable planning engine that forecasts interval-level demand, converts it into staffing requirements using each site's own rules, and optimizes paid shifts with integer programming. Built with Python, scikit-learn, SciPy and Streamlit; shipped as a macOS desktop app.">
   <meta property="og:title" content="Staffing Planner — Demand-driven workforce scheduling">
-  <meta property="og:description" content="Quantile demand forecasting + integer-programming shift optimisation, configurable for any site's staffing rules.">
+  <meta property="og:description" content="Quantile demand forecasting + integer-programming shift optimization, configurable for any site's staffing rules.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#4C6EF5">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -48,10 +48,10 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">Industry practicum · Workforce planning analytics</p>
+          <p class="eyebrow">Purdue MS BAIM industry practicum · Workforce planning analytics</p>
           <h1>How many staff do we need <span class="hl">every half hour</span> for the next four weeks?</h1>
           <p class="lede">The <strong>Staffing Planner</strong> is a configurable planning engine for service businesses whose demand
-            changes through the day, such as training centres, clinics, studios and service desks. It forecasts demand at a chosen risk level,
+            changes through the day, such as training centers, clinics, studios and service desks. It forecasts demand at a chosen risk level,
             turns it into staffing requirements using each site's own rules, and solves for the cheapest set of paid shifts that covers them.
             Managers get the plan in a desktop app with Excel export.</p>
           <div class="cta">
@@ -73,7 +73,7 @@
         <div class="stat"><b>30 min</b><span>planning interval</span></div>
         <div class="stat"><b>Per-site</b><span>configurable staffing rules</span></div>
         <div class="stat"><b>180</b><span>automated tests</span></div>
-        <div class="stat"><b>macOS + Windows</b><span>desktop app</span></div>
+        <div class="stat"><b>macOS</b><span>desktop app</span></div>
       </div>
     </section>
 
@@ -99,7 +99,7 @@
           </article>
         </div>
         <p class="note">Goal: give a site manager a defensible, explainable <strong>headcount for every interval</strong>, with an explicit choice between
-          controlling labour cost and protecting availability. The manager still assigns named employees and approves the schedule.</p>
+          controlling labor cost and protecting availability. The manager still assigns named employees and approves the schedule.</p>
       </div>
     </section>
 
@@ -112,7 +112,7 @@
           <li><a href="#step-data"><span class="n">1</span><b>Ingest &amp; validate</b><small>Versioned data contract</small></a></li>
           <li><a href="#step-forecast"><span class="n">2</span><b>Forecast demand</b><small>Quantile gradient boosting</small></a></li>
           <li><a href="#step-require"><span class="n">3</span><b>Staff requirement</b><small>Site rules: ratio, floor, cap</small></a></li>
-          <li><a href="#step-optimise"><span class="n">4</span><b>Optimise shifts</b><small>Mixed-integer program</small></a></li>
+          <li><a href="#step-optimise"><span class="n">4</span><b>Optimize shifts</b><small>Mixed-integer program</small></a></li>
           <li><a href="#step-review"><span class="n">5</span><b>Review &amp; export</b><small>Calendar, cost, Excel</small></a></li>
           <li><a href="#step-update"><span class="n">6</span><b>Rolling update</b><small>Near-term plan locked</small></a></li>
         </ol>
@@ -172,7 +172,7 @@
                   <p>Staffing is a classic <em>newsvendor</em> trade-off: you commit capacity before demand is known. The quantile sets
                     how much protection you buy against busy intervals. That is a business decision, so the app makes it an explicit setting:</p>
                   <dl class="levels">
-                    <div><dt>Q80</dt><dd>Control labour costs</dd></div>
+                    <div><dt>Q80</dt><dd>Control labor costs</dd></div>
                     <div><dt>Q90</dt><dd>Balance cost and availability</dd></div>
                     <div><dt>Q95</dt><dd>Prioritise availability</dd></div>
                   </dl>
@@ -213,7 +213,7 @@
               <ul class="checks cols">
                 <li><b>Paid buffer per shift</b>: setup and handover time is added to every paid block</li>
                 <li><b>Cost-efficient policy</b>: pure minimum paid hours</li>
-                <li><b>Peak-ready policy</b>: shifts may not start just before a peak, so staff are already on site when demand rises</li>
+                <li><b>Peak-ready policy</b>: shifts may not start during the evening peak, so staff are already on site when it begins</li>
                 <li><b>Verified output</b>: the solution is re-checked for coverage and capacity; any violation raises an error</li>
               </ul>
               <p class="small muted">The result is a set of anonymous shift blocks plus an interval headcount. Optionally, named staff availability is passed to a second solver to check the plan is feasible with real people.</p>
@@ -225,10 +225,10 @@
             <div class="step-n">5</div>
             <div class="step-body">
               <h3>Review the plan and export it</h3>
-              <p>The manager compares protection levels and policies side by side: paid hours, estimated labour cost at the configured wage,
+              <p>The manager compares protection levels and policies side by side: paid hours, estimated labor cost at the configured wage,
                 uncovered staff-hours and extra coverage. They review the interval calendar and download a manager-ready
                 <strong>Excel workbook</strong> with headcount by interval.</p>
-              <p class="small muted">Costs are modelled from paid blocks and a configured wage. They are not payroll or promised savings.</p>
+              <p class="small muted">Costs are modeled from paid blocks and a configured wage. They are not payroll or promised savings.</p>
             </div>
           </article>
 
@@ -237,7 +237,7 @@
             <div class="step-n">6</div>
             <div class="step-body">
               <h3>Update weekly, without moving what's been promised</h3>
-              <p>Each week a refreshed export arrives. The planner re-forecasts and re-optimises <strong>only the weeks that are still
+              <p>Each week a refreshed export arrives. The planner re-forecasts and re-optimizes <strong>only the weeks that are still
                 editable</strong>. A near-term window stays locked, because staff have already been told their hours.</p>
               <div class="timeline" aria-label="Rolling update timeline">
                 <div class="tl-row">
@@ -248,7 +248,7 @@
                   <span class="tl-label">One week later</span>
                   <span class="tl w done">done</span><span class="tl w lock">Wk 2</span><span class="tl w lock">Wk 3</span><span class="tl w edit">Wk 4</span><span class="tl w edit">Wk 5</span>
                 </div>
-                <div class="tl-key"><span><i class="tl lock"></i>Locked (protected)</span><span><i class="tl edit"></i>Re-optimised</span><span><i class="tl done"></i>Completed</span></div>
+                <div class="tl-key"><span><i class="tl lock"></i>Locked (protected)</span><span><i class="tl edit"></i>Re-optimized</span><span><i class="tl done"></i>Completed</span></div>
               </div>
               <ul class="checks cols">
                 <li>The saved original plan is never modified; each revision is a new draft</li>
@@ -312,7 +312,7 @@
               <em>Extend: per-site parameters, or a different rule</em>
             </div>
             <div class="module">
-              <b>Shift optimiser</b><span>MILP over candidate shifts and coverage constraints</span>
+              <b>Shift optimizer</b><span>MILP over candidate shifts and coverage constraints</span>
               <em>Extend: add policies and constraint rows</em>
             </div>
             <div class="module">
@@ -361,7 +361,7 @@
             <div class="demo-kpis">
               <div class="kpi"><span>Staff-hours</span><b id="k-hours">–</b></div>
               <div class="kpi"><span>Peak staff</span><b id="k-peak">–</b></div>
-              <div class="kpi"><span>Est. labour cost</span><b id="k-cost">–</b></div>
+              <div class="kpi"><span>Est. labor cost<br><small>before shift optimization</small></span><b id="k-cost">–</b></div>
               <div class="kpi"><span>Intervals short<br><small>demand above capacity</small></span><b id="k-short">–</b></div>
               <div class="kpi"><span>Chance demand exceeds<br><small>forecast, per interval</small></span><b id="k-risk">–</b></div>
             </div>
@@ -384,44 +384,44 @@
           </article>
           <article class="card feature">
             <div class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></div>
-            <h3>Planner</h3><p>Create a plan, update an existing one with refreshed data, or try the demo. A step-by-step form validates every input.</p>
+            <h3>Staffing Planner</h3><p>Create a plan, update an existing one with refreshed data, or try the demo. A step-by-step form validates every input.</p>
           </article>
           <article class="card feature">
             <div class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg></div>
-            <h3>Schedule</h3><p>An interval calendar of staff headcount for all four weeks, with shortages labelled in text as well as colour.</p>
+            <h3>Staffing Schedule</h3><p>An interval calendar of staff headcount for all four weeks, with shortages labeled in text as well as color.</p>
           </article>
           <article class="card feature">
             <div class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
-            <h3>Demand &amp; Capacity</h3><p>Forecast demand against planned and physical capacity, highlighting pressure points.</p>
+            <h3>Staffing Coverage</h3><p>Forecast demand against planned and physical capacity, highlighting pressure points.</p>
           </article>
           <article class="card feature">
             <div class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
-            <h3>Business Insights</h3><p>Paid hours and modelled labour cost by option, plus break-even views to support staffing decisions.</p>
+            <h3>Business Insights</h3><p>Paid hours and modeled labor cost by option, plus break-even views to support staffing decisions.</p>
           </article>
           <article class="card feature">
-            <div class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div>
-            <h3>Excel export</h3><p>Download the headcount schedule, revision drafts and a technical workbook to share with the team.</p>
+            <div class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/></svg></div>
+            <h3>Help &amp; Documentation</h3><p>Step-by-step guides, the data requirements for new sites and technical evidence behind each plan.</p>
           </article>
         </div>
 
         <div class="arch">
           <div class="arch-text">
             <h3>Shipped as a native desktop app</h3>
-            <p>Managers shouldn't need Python. The Streamlit app is packaged with <strong>PySide6 (Qt WebEngine)</strong> and
-              <strong>PyInstaller</strong> into a macOS <code>.dmg</code> and a Windows installer. GitHub Actions builds both.</p>
+            <p>Managers shouldn't need Python. The Streamlit app and its planning engine are bundled with <strong>PyInstaller</strong>
+              inside a native macOS app, so it installs and runs like any other desktop program.</p>
             <ul class="checks">
-              <li>One executable: a Qt window plus a planning engine running as a child process</li>
+              <li>One app: a native window plus a planning engine running as a local background process</li>
               <li>Engine bound to <code>127.0.0.1</code> on a random port; nothing is exposed to the network</li>
               <li>Native save dialogs for Excel downloads, native file pickers for uploads</li>
               <li>Per-user data folder; upgrades refresh code but never touch saved plans</li>
             </ul>
           </div>
-          <div class="arch-diagram" role="img" aria-label="Desktop architecture: a Qt window hosts an embedded Chromium view that talks over localhost to a Streamlit engine child process, which reads and writes a per-user workspace.">
+          <div class="arch-diagram" role="img" aria-label="Desktop architecture: a native window hosts an embedded web view that talks over localhost to a Streamlit engine process, which reads and writes a per-user workspace.">
             <div class="box outer">
               <span class="box-label">Desktop app process</span>
-              <div class="box">Qt window<small>menus · dialogs</small></div>
+              <div class="box">Native window<small>menus · dialogs</small></div>
               <div class="arrow-down">▼</div>
-              <div class="box">Embedded Chromium<small>renders the UI</small></div>
+              <div class="box">Embedded web view<small>renders the UI</small></div>
             </div>
             <div class="link"><span>HTTP + WebSocket</span><span class="mono">127.0.0.1:random</span></div>
             <div class="box outer">
@@ -445,7 +445,7 @@
         <div class="grid-3">
           <article class="card">
             <h3>180 automated tests</h3>
-            <p>Unit tests for validation, forecasting, optimisation and exports, plus headless Streamlit UI tests that drive real pages.
+            <p>Unit tests for validation, forecasting, optimization and exports, plus headless Streamlit UI tests that drive real pages.
               They run in about 30 seconds and on every push.</p>
           </article>
           <article class="card">
@@ -466,7 +466,7 @@
           </article>
           <article class="card">
             <h3>Reproducible builds</h3>
-            <p>Pinned dependencies and a single version file. One command builds the macOS app; CI builds Apple Silicon, Intel and Windows.</p>
+            <p>Pinned dependencies and a single version file. One command builds the macOS app.</p>
           </article>
         </div>
 
@@ -475,11 +475,11 @@
           <li><b>Python 3.12</b><span>language</span></li>
           <li><b>pandas · NumPy</b><span>data preparation</span></li>
           <li><b>scikit-learn</b><span>quantile gradient boosting</span></li>
-          <li><b>SciPy (HiGHS)</b><span>mixed-integer optimisation</span></li>
+          <li><b>SciPy (HiGHS)</b><span>mixed-integer optimization</span></li>
           <li><b>Streamlit · Altair</b><span>interface &amp; charts</span></li>
           <li><b>openpyxl</b><span>Excel export</span></li>
-          <li><b>PySide6 · Qt WebEngine</b><span>desktop shell</span></li>
-          <li><b>PyInstaller · Inno Setup</b><span>packaging</span></li>
+          <li><b>Native macOS shell</b><span>desktop window</span></li>
+          <li><b>PyInstaller</b><span>packaging</span></li>
           <li><b>GitHub Actions</b><span>CI &amp; releases</span></li>
         </ul>
       </div>
@@ -492,7 +492,7 @@
         <h2>What it is, and what it isn't</h2>
         <ul class="checks plain">
           <li>The output is <strong>interval staff headcount</strong>. Managers assign named employees and approve schedules.</li>
-          <li>Labour costs are modelled from paid blocks and a configured wage. They are not actual payroll or promised savings.</li>
+          <li>Labor costs are modeled from paid blocks and a configured wage. They are not actual payroll or promised savings.</li>
           <li>Inputs are file exports that follow the data contract. Live system connectors are an extension point, not built in.</li>
           <li>The desktop app is a single-user local tool with no hosting, accounts or central backups.</li>
           <li>The project was built with an industry partner under NDA. Partner names, data and business rules are not shown;
@@ -508,12 +508,13 @@
         <h2>Who built it</h2>
         <!-- Edit names / roles / links here. -->
         <ul class="team">
-          <li><span class="avatar" aria-hidden="true">AM</span><b>Aaditya Mandal</b></li>
           <li><span class="avatar" aria-hidden="true">CB</span><b>Cole Bailey</b></li>
-          <li><span class="avatar" aria-hidden="true">NP</span><b>Nivedita Patil</b></li>
           <li><span class="avatar" aria-hidden="true">OK</span><b>Omkar Kulkarni</b></li>
+          <li><span class="avatar" aria-hidden="true">AM</span><b>Aaditya Mandal</b></li>
+          <li><span class="avatar" aria-hidden="true">NP</span><b>Nivedita Patil</b></li>
+          <li><span class="avatar" aria-hidden="true">PJ</span><b>Prateek Jaiswal<br><span class="small muted" style="font-weight:400">Faculty advisor</span></b></li>
         </ul>
-        <p class="small muted">Built as an industry practicum project.</p>
+        <p class="small muted">Built as an industry practicum project in the MS Business Analytics and Information Management program at Purdue University’s Mitchell E. Daniels, Jr. School of Business.</p>
       </div>
     </section>
   </main>
