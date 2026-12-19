@@ -4,7 +4,7 @@
 
 A one-page portfolio site that explains how the Staffing Planner works:
 the problem, the six-step pipeline (data validation → quantile forecasting →
-staff requirement → shift optimisation → review/export → rolling weekly
+staff requirement → shift optimization → review/export → rolling weekly
 updates), per-site configuration and extension points, an interactive demo
 where visitors set their own constraints, the desktop app architecture,
 engineering practices, scope and team.
@@ -38,7 +38,7 @@ GitHub Actions**.)
 | --- | --- |
 | All text and sections | `index.html` (each section is marked with a comment banner) |
 | Team names / roles | `index.html` → `TEAM` section |
-| Colours, spacing, dark mode | `assets/css/styles.css` (tokens at the top under `:root`) |
+| Colors, spacing, dark mode | `assets/css/styles.css` (tokens at the top under `:root`) |
 | Interactive chart data / default rules | `assets/js/main.js` → `MEDIAN`, `Z`, `rules` (slider defaults are in `index.html`) |
 | Example site configuration | `index.html` → `CONFIGURATION` section |
 | Favicon / logo | `assets/img/favicon.svg` |
